@@ -215,23 +215,33 @@ window.addEventListener("load", runCounters);
 const canvas = document.getElementById("particleCanvas");
 const ctx = canvas.getContext("2d");
 let particles = [];
+let lastParticleFrame = 0;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function resizeCanvas() {
   // Match canvas size to the window size so particles fill the screen.
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
   // Fewer particles on narrow screens for performance.
-  const count = window.innerWidth < 700 ? 45 : 85;
+  const count = prefersReducedMotion ? 0 : window.innerWidth < 700 ? 18 : 46;
   particles = Array.from({ length: count }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
-    vx: (Math.random() - 0.5) * 0.45,
-    vy: (Math.random() - 0.5) * 0.45,
+    vx: (Math.random() - 0.5) * 0.32,
+    vy: (Math.random() - 0.5) * 0.32,
     r: Math.random() * 2 + 0.6,
   }));
 }
 
-function animateParticles() {
+function animateParticles(timestamp = 0) {
+  if (prefersReducedMotion || !particles.length) return;
+  const frameGap = window.innerWidth < 700 ? 66 : 33;
+  if (timestamp - lastParticleFrame < frameGap) {
+    requestAnimationFrame(animateParticles);
+    return;
+  }
+  lastParticleFrame = timestamp;
+
   // Clear canvas each frame
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -254,12 +264,13 @@ function animateParticles() {
       const dx = p.x - q.x;
       const dy = p.y - q.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 105) {
+      const linkDistance = window.innerWidth < 700 ? 78 : 96;
+      if (dist < linkDistance) {
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(q.x, q.y);
         // opacity decreases with distance
-        ctx.strokeStyle = `rgba(34,211,238,${0.15 * (1 - dist / 105)})`;
+        ctx.strokeStyle = `rgba(34,211,238,${0.12 * (1 - dist / linkDistance)})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }

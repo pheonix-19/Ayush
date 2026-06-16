@@ -2631,3 +2631,72 @@ body:not(.light) .page-loader{
     inset:44px;
   }
 }
+
+/* Visibility and performance tuning */
+.circuit-bg{
+  opacity:.92!important;
+  z-index:-1;
+}
+.circuit-bg:before{
+  background:
+    linear-gradient(90deg,transparent 0 13%,rgba(34,211,238,.22) 13% 13.18%,transparent 13.18% 100%),
+    linear-gradient(90deg,transparent 0 71%,rgba(59,130,246,.2) 71% 71.16%,transparent 71.16% 100%),
+    linear-gradient(180deg,transparent 0 26%,rgba(34,211,238,.2) 26% 26.18%,transparent 26.18% 100%),
+    linear-gradient(180deg,transparent 0 64%,rgba(147,197,253,.18) 64% 64.16%,transparent 64.16% 100%)!important;
+}
+.circuit-bg span{
+  opacity:.86!important;
+  box-shadow:0 0 14px rgba(34,211,238,.42)!important;
+}
+.dashboard-grid{
+  opacity:.32!important;
+}
+@media(max-width:720px){
+  #particleCanvas{
+    opacity:.18!important;
+  }
+  .circuit-bg{
+    opacity:.98!important;
+  }
+  .circuit-bg:before{
+    mask-image:none!important;
+    background:
+      linear-gradient(rgba(34,211,238,.16) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(34,211,238,.16) 1px,transparent 1px),
+      linear-gradient(90deg,transparent 0 18%,rgba(59,130,246,.28) 18% 18.35%,transparent 18.35% 100%),
+      linear-gradient(180deg,transparent 0 34%,rgba(34,211,238,.3) 34% 34.35%,transparent 34.35% 100%)!important;
+    background-size:42px 42px,42px 42px,100% 100%,100% 100%!important;
+  }
+  .circuit-bg span{
+    width:130px!important;
+    opacity:.75!important;
+    animation-duration:15s!important;
+  }
+  .circuit-bg span:nth-child(n+4){
+    display:none!important;
+  }
+  .dashboard-grid{
+    opacity:.18!important;
+  }
+  .dashboard-grid:before,.dashboard-grid:after,.dashboard-grid i{
+    animation:none!important;
+  }
+  .floating-skills span,.orbit-particles{
+    animation:none!important;
+  }
+  .ring-1,.ring-2,.ring-3{
+    animation-duration:22s!important;
+  }
+  .loader-core{
+    width:126px!important;
+    height:126px!important;
+    --loader-dot-distance:62px;
+    --loader-dot-distance-inner:47px;
+  }
+  .loader-ring-4{
+    inset:-8px!important;
+  }
+  .loader-ring-5{
+    inset:42px!important;
+  }
+}
