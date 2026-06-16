@@ -6,6 +6,19 @@ const navMenu = document.getElementById("navMenu"); // Navigation menu to show/h
 const themeToggle = document.getElementById("themeToggle"); // Button that toggles light/dark theme
 const cursorGlow = document.getElementById("cursorGlow"); // Element that follows the mouse to create a glow effect
 const scrollProgress = document.getElementById("scrollProgress");
+const pageLoader = document.getElementById("pageLoader");
+const loaderStart = Date.now();
+
+function hidePageLoader() {
+  if (!pageLoader) return;
+  const delay = Math.max(0, 900 - (Date.now() - loaderStart));
+  setTimeout(() => {
+    pageLoader.classList.add("is-hidden");
+    setTimeout(() => pageLoader.remove(), 650);
+  }, delay);
+}
+window.addEventListener("load", hidePageLoader);
+setTimeout(hidePageLoader, 3500);
 
 // Toggle the navigation menu open/closed when the menu button is clicked.
 menuBtn.addEventListener("click", () => {
