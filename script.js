@@ -5,13 +5,20 @@ const menuBtn = document.getElementById("menuBtn"); // Hamburger / menu button
 const navMenu = document.getElementById("navMenu"); // Navigation menu to show/hide
 const themeToggle = document.getElementById("themeToggle"); // Button that toggles light/dark theme
 const cursorGlow = document.getElementById("cursorGlow"); // Element that follows the mouse to create a glow effect
+const scrollProgress = document.getElementById("scrollProgress");
 
 // Toggle the navigation menu open/closed when the menu button is clicked.
-menuBtn.addEventListener("click", () => navMenu.classList.toggle("show"));
+menuBtn.addEventListener("click", () => {
+  navMenu.classList.toggle("show");
+  menuBtn.classList.toggle("active", navMenu.classList.contains("show"));
+});
 
 // Close the nav menu when any nav link is clicked (useful for mobile views).
 document.querySelectorAll(".nav-menu a").forEach(link =>
-  link.addEventListener("click", () => navMenu.classList.remove("show"))
+  link.addEventListener("click", () => {
+    navMenu.classList.remove("show");
+    menuBtn.classList.remove("active");
+  })
 );
 
 // Theme toggle: switch between default/dark and light themes by toggling
@@ -29,6 +36,69 @@ themeToggle.addEventListener("click", () => {
 window.addEventListener("mousemove", e => {
   cursorGlow.style.left = e.clientX + "px";
   cursorGlow.style.top = e.clientY + "px";
+});
+
+function updateScrollProgress() {
+  if (!scrollProgress) return;
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  scrollProgress.style.width = `${progress}%`;
+}
+window.addEventListener("scroll", updateScrollProgress);
+window.addEventListener("load", updateScrollProgress);
+
+const navLinks = document.querySelectorAll(".nav-menu a[href^='#']");
+const sections = Array.from(navLinks)
+  .map(link => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean)
+  .sort((a, b) => a.offsetTop - b.offsetTop);
+function updateActiveNav() {
+  const current = sections.reduce((active, section) =>
+    window.scrollY + 140 >= section.offsetTop ? section : active
+  , sections[0]);
+  navLinks.forEach(link => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${current.id}`);
+  });
+}
+window.addEventListener("scroll", updateActiveNav);
+window.addEventListener("load", updateActiveNav);
+
+const tiltCards = document.querySelectorAll(".glass-card,.project-card,.education-card,.cert-item,.freelance-card,.contact-copy,.contact-form");
+tiltCards.forEach(card => {
+  card.classList.add("tilt-card");
+  if (card.classList.contains("project-card")) card.classList.add("project-tilt-card");
+  card.addEventListener("mousemove", event => {
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    const strength = card.classList.contains("project-card") ? 14 : 7;
+    card.style.setProperty("--tilt-y", `${(x - 0.5) * strength}deg`);
+    card.style.setProperty("--tilt-x", `${(0.5 - y) * strength}deg`);
+    card.style.setProperty("--glow-x", `${x * 100}%`);
+    card.style.setProperty("--glow-y", `${y * 100}%`);
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.setProperty("--tilt-x", "0deg");
+    card.style.setProperty("--tilt-y", "0deg");
+    card.style.setProperty("--glow-x", "50%");
+    card.style.setProperty("--glow-y", "50%");
+  });
+});
+
+const magneticItems = document.querySelectorAll(".btn,.social-row a,.project-link,.cert-item a");
+magneticItems.forEach(item => {
+  item.classList.add("magnetic-item");
+  item.addEventListener("mousemove", event => {
+    const rect = item.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+    item.style.setProperty("--magnet-x", `${x * 0.22}px`);
+    item.style.setProperty("--magnet-y", `${y * 0.32}px`);
+  });
+  item.addEventListener("mouseleave", () => {
+    item.style.setProperty("--magnet-x", "0px");
+    item.style.setProperty("--magnet-y", "0px");
+  });
 });
 
 // Simple typing effect that types and deletes a list of words inside the
@@ -76,10 +146,24 @@ typeEffect();
 // `.active` class when they come into view (at ~88% of viewport height).
 // Use the `.active` class in CSS to animate or transition these elements.
 const revealItems = document.querySelectorAll(".reveal");
+revealItems.forEach((item, index) => {
+  item.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 70}ms`);
+  if (item.classList.contains("section-title")) item.classList.add("reveal-left");
+  else if (item.classList.contains("project-card")) item.classList.add("reveal-zoom");
+  else if (item.classList.contains("glass-card") || item.classList.contains("education-card")) item.classList.add("reveal-up");
+  else if (item.classList.contains("contact-form")) item.classList.add("reveal-right");
+});
+document.querySelectorAll(".timeline-item,.cert-item").forEach((item, index) => {
+  item.classList.add("reveal-child");
+  item.style.setProperty("--reveal-delay", `${Math.min(index, 8) * 75}ms`);
+});
 function revealOnScroll() {
   const trigger = window.innerHeight * 0.88;
   revealItems.forEach(item => {
     if (item.getBoundingClientRect().top < trigger) item.classList.add("active");
+  });
+  document.querySelectorAll(".timeline.active .timeline-item,.cert-list.active .cert-item").forEach(item => {
+    item.classList.add("active");
   });
 }
 window.addEventListener("load", revealOnScroll);
@@ -111,26 +195,6 @@ function runCounters() {
 }
 window.addEventListener("scroll", runCounters);
 window.addEventListener("load", runCounters);
-
-// Project filtering: buttons with `.filter` should have a `data-filter`
-// attribute. Project cards should have `data-category` describing their
-// categories (comma-separated values work). Clicking a filter button
-// shows/hides project cards accordingly.
-const filters = document.querySelectorAll(".filter");
-const projectCards = document.querySelectorAll(".project-card");
-filters.forEach(button => {
-  button.addEventListener("click", () => {
-    // update active button styling
-    filters.forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
-
-    const filter = button.dataset.filter; // e.g. "all", "embedded", "web"
-    projectCards.forEach(card => {
-      const category = card.dataset.category || "";
-      card.style.display = filter === "all" || category.includes(filter) ? "block" : "none";
-    });
-  });
-});
 
 // Particle background on a canvas. The canvas should exist in HTML with
 // the id `particleCanvas`. This creates floating particles and draws

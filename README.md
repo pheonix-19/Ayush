@@ -15,8 +15,6 @@ Complete static portfolio website for GitHub Pages.
 - Experience timeline
 - Achievements section
 - GitHub snapshot
-- Engineering gallery
-- Interactive terminal
 - Animated typing text
 - Particle background
 - Dark / light mode

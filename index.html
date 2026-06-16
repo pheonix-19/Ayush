@@ -13,7 +13,14 @@
 
 <body>
   <canvas id="particleCanvas"></canvas>
+  <div class="circuit-bg" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="dashboard-grid" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
+  </div>
   <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <header class="navbar">
     <a href="#home" class="logo">
@@ -30,11 +37,10 @@
     <nav class="nav-menu" id="navMenu">
       <a href="#home">Home</a>
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
+      <a href="#freelance">Freelance</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#projects">Projects</a>
-      <a href="#achievements">Achievements</a>
       <a href="#certifications">Certifications</a>
       <a href="#contact" class="nav-pill">Contact</a>
     </nav>
@@ -47,19 +53,26 @@
         <h1>Hi, I’m <span>Ayush</span></h1>
         <h2>I build <span id="typingText"></span></h2>
         <p class="hero-desc">
-          A hands-on engineering portfolio focused on robotic systems, embedded firmware,
-          industrial communication, AI tools, automation and real-world problem solving.
+          Building intelligent machines, embedded systems and AI-powered tools that connect
+          hardware, software and automation into practical real-world solutions.
         </p>
 
-        <div class="hero-actions">
-          <a class="btn primary" href="#projects">View Projects</a>
-          <a class="btn secondary" href="assets/docs/resume.pdf" target="_blank">Download Resume</a>
-        </div>
-
         <div class="social-row">
-          <a href="https://github.com/pheonix-19" target="_blank">GitHub</a>
-          <a href="https://www.linkedin.com/in/ayush1901/" target="_blank">LinkedIn</a>
-          <a href="mailto:your.email@example.com">Email</a>
+          <a href="https://github.com/pheonix-19" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <img src="https://cdn.simpleicons.org/github/22d3ee" alt="" />
+          </a>
+          <a href="https://www.linkedin.com/in/ayush1901/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <span class="linkedin-icon" aria-hidden="true">in</span>
+          </a>
+          <a href="https://www.instagram.com/the.ayush.0019/profilecard/?igsh=MThjMTZtc3V2amRyYg%3D%3D" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+            <img src="https://cdn.simpleicons.org/instagram/22d3ee" alt="" />
+          </a>
+          <a href="https://www.youtube.com/@pheonix._19?si=yAR14cWU7IeqesTS" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+            <img src="https://cdn.simpleicons.org/youtube/22d3ee" alt="" />
+          </a>
+          <a href="mailto:ayush.official1901@gmail.com" aria-label="Email" title="Email">
+            <span class="mail-icon" aria-hidden="true"></span>
+          </a>
         </div>
       </div>
 
@@ -68,6 +81,17 @@
           <div class="ring ring-1"></div>
           <div class="ring ring-2"></div>
           <div class="ring ring-3"></div>
+          <div class="orbit-particles" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="floating-skills" aria-hidden="true">
+            <span>ROS 2</span>
+            <span>Firmware</span>
+            <span>AI</span>
+            <span>FastAPI</span>
+            <span>Docker</span>
+            <span>OpenCV</span>
+          </div>
 
           <div class="profile-card">
             <img src="assets/images/profile.jpg" alt="Ayush profile photo" />
@@ -116,51 +140,32 @@
           <p>LLM apps, RAG tools, agents, NLP, computer vision, dashboards and workflow automation for real use cases.</p>
         </article>
       </div>
+
     </section>
 
-    <section class="section skills-section" id="skills">
-      <div class="section-title reveal">
-        <p>Skills</p>
-        <h2>Skill map without fake percentages.</h2>
-        <small>Grouped by engineering capability, practical usage and tools.</small>
-      </div>
+    <section class="section freelance-section" id="freelance">
+      <div class="freelance-card reveal">
+        <div class="freelance-copy">
+          <p class="pill">Freelance Projects</p>
+          <h2>Need an AI, robotics or automation build?</h2>
+          <p>
+            I can help turn ideas into working prototypes, dashboards, automation tools,
+            embedded workflows and intelligent backend systems.
+          </p>
+          <div class="freelance-tags">
+            <span>AI Automation</span>
+            <span>FastAPI Backends</span>
+            <span>ROS 2 Systems</span>
+            <span>Embedded Prototypes</span>
+            <span>Dashboards</span>
+            <span>Docker Deployment</span>
+          </div>
+        </div>
 
-      <div class="skill-map">
-        <article class="skill-card reveal">
-          <div class="skill-head"><span>🤖</span><div><h3>Robotics</h3><p>Motion and control systems</p></div></div>
-          <div class="skill-tags"><b>ROS2</b><b>MoveIt</b><b>IK/FK</b><b>TF</b><b>Trajectory</b></div>
-        </article>
-
-        <article class="skill-card reveal">
-          <div class="skill-head"><span>🔧</span><div><h3>Embedded Firmware</h3><p>Board-level logic and diagnostics</p></div></div>
-          <div class="skill-tags"><b>C/C++</b><b>RP2040</b><b>GPIO</b><b>ADC</b><b>Watchdog</b></div>
-        </article>
-
-        <article class="skill-card reveal">
-          <div class="skill-head"><span>📡</span><div><h3>Industrial Communication</h3><p>Device communication and debugging</p></div></div>
-          <div class="skill-tags"><b>Modbus RTU</b><b>RS-485</b><b>UART</b><b>Serial</b><b>Oscilloscope</b></div>
-        </article>
-
-        <article class="skill-card reveal">
-          <div class="skill-head"><span>🧠</span><div><h3>AI Engineering</h3><p>LLM, RAG and automation tools</p></div></div>
-          <div class="skill-tags"><b>Python</b><b>LLM</b><b>RAG</b><b>NLP</b><b>Agents</b></div>
-        </article>
-
-        <article class="skill-card reveal">
-          <div class="skill-head"><span>⚙️</span><div><h3>Backend & DevOps</h3><p>APIs, data pipelines and deployment</p></div></div>
-          <div class="skill-tags"><b>FastAPI</b><b>Docker</b><b>Kafka</b><b>Kubernetes</b><b>PostgreSQL</b></div>
-        </article>
-
-        <article class="skill-card reveal">
-          <div class="skill-head"><span>📊</span><div><h3>Data & Dashboards</h3><p>Analysis, visualization and reporting</p></div></div>
-          <div class="skill-tags"><b>Pandas</b><b>Streamlit</b><b>Reports</b><b>Charts</b><b>Automation</b></div>
-        </article>
-      </div>
-
-      <div class="tech-cloud reveal">
-        <span>Python</span><span>C</span><span>C++</span><span>ROS2</span><span>MoveIt</span><span>OpenCV</span>
-        <span>RP2040</span><span>Modbus RTU</span><span>RS-485</span><span>FastAPI</span><span>Docker</span>
-        <span>Kubernetes</span><span>Kafka</span><span>PostgreSQL</span><span>LLM</span><span>RAG</span><span>Streamlit</span>
+        <div class="freelance-actions">
+          <a class="btn primary" href="https://forms.gle/T8ZXJNvqSnWPBctg9" target="_blank" rel="noopener">Start a Project</a>
+          <a class="btn secondary" href="mailto:ayush@example.com?subject=Freelance%20Project%20Inquiry">Email Me</a>
+        </div>
       </div>
     </section>
 
@@ -173,18 +178,25 @@
       <div class="timeline reveal">
         <div class="timeline-item">
           <span></span>
-          <h3>Software / AI Engineering Intern</h3>
-          <p class="muted">Western Digital · Add dates</p>
-          <p>Worked on enterprise applications, data engineering workflows, automation, AI tools and knowledge-based systems.</p>
-          <div class="mini-tags"><b>AI Tools</b><b>Data Engineering</b><b>Automation</b><b>Enterprise Apps</b></div>
+          <h3>Embedded Engineer</h3>
+          <p class="muted">Morphle labs · Present</p>
+          <p>Worked on embedded firmware development, PCB design, CAN/Modbus communication, PLC programming, and ROS 2-based robotic arm control and automation.</p>
+          <div class="mini-tags"><b>Embedded Systems</b> <b>Firmware Development</b> <b>Automation</b> <b>PCB Design</b> <b>CAN & Modbus</b> <b>PLC</b> <b>ROS2</b></div>
         </div>
 
         <div class="timeline-item">
           <span></span>
-          <h3>Robotics & Embedded Project Developer</h3>
-          <p class="muted">Major Project</p>
-          <p>Built ROS2 robotic motion-control modules and embedded firmware diagnostics with Modbus communication support.</p>
-          <div class="mini-tags"><b>ROS2</b><b>RP2040</b><b>Modbus</b><b>Firmware</b></div>
+          <h3>Research And Development Intern</h3>
+          <p class="muted">IIT (ISM) Dhanbad · 2025</p>
+          <p>Developed FORTRAN-based UMAT/VUMAT subroutines in ABAQUS for constitutive and ductile damage modeling, and performed finite element simulations to study material behavior under different loading conditions.</p>
+          <div class="mini-tags"><b>FEA</b> <b>FORTRAN subroutines </b> <b>Computational Mechanics</b> </div>
+        </div>
+        <div class="timeline-item">
+          <span></span>
+          <h3>Artificial Intelligence Engineer</h3>
+          <p class="muted">INTELLICLICK SERVICES PRIVATE LIMITED · 2025</p>
+          <p>Developed AI-based applications using machine learning, computer vision, and audio processing to automate tasks, analyze data, and improve system functionality.</p>
+          <div class="mini-tags"><b>Machine Learning</b> <b>Computer Vision</b> <b>Artificial Intelligence (AI)</b> </div>
         </div>
       </div>
     </section>
@@ -197,9 +209,9 @@
 
       <div class="education-grid">
         <article class="education-card reveal">
-          <h3>B.Tech / Engineering Degree</h3>
-          <p class="muted">Add College Name · Add Branch · Add Graduation Year</p>
-          <p>Add CGPA, important subjects, final-year project, achievements and activities.</p>
+          <h3>Bachelor of Technology</h3>
+          <p class="muted">IIIT Bhagalpur · Mechatronics Engineering · 2026</p>
+          <p>CGPA: 8.61/10</p>
         </article>
 
         <article class="education-card reveal">
@@ -214,89 +226,61 @@
 
     <section class="section projects-section" id="projects">
       <div class="section-title reveal">
-        <p>Projects</p>
-        <h2>GIF-ready project showcase.</h2>
-        <small>Put your GIF demos in <b>assets/gifs/</b>. Cards already point to GIF file names.</small>
-      </div>
-
-      <div class="filter-buttons reveal">
-        <button class="filter active" data-filter="all">All</button>
-        <button class="filter" data-filter="robotics">Robotics</button>
-        <button class="filter" data-filter="embedded">Embedded</button>
-        <button class="filter" data-filter="ai">AI</button>
-        <button class="filter" data-filter="software">Software</button>
+        <!-- <p>Projects</p> -->
+        <h2>Projects.</h2>
+        <!-- <small>Autonomous agents, operational AI, robotics and ROS 2 fleet systems.</small> -->
       </div>
 
       <div class="project-grid">
-        <article class="project-card reveal" data-category="robotics">
-          <div class="project-media gif-box">
-            <img src="assets/gifs/ros2-demo.gif" alt="ROS2 motion control demo GIF" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-            <div class="gif-placeholder">Add GIF<br><b>ros2-demo.gif</b></div>
+        <article class="project-card reveal">
+          <div class="project-media">
+            <img src="assets/images/multi-agent-coding-assistant.png" alt="AI-generated thumbnail for Autonomous Multi-Agent Coding Assistant" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="project-placeholder"><span>AI Agents</span><b>Multi-Agent Coding Assistant</b></div>
           </div>
           <div class="project-info">
-            <h3>Elite EC66 ROS2 Motion Control</h3>
-            <p>Numerical IK, MoveIt planning and trajectory execution workflow for a six-axis robotic arm.</p>
-            <div class="tags"><span>ROS2</span><span>MoveIt</span><span>Python</span></div>
+            <h3>Autonomous Multi-Agent Coding Assistant</h3>
+            <p>Multi-agent AI system that automates software development with four specialized agents for requirements analysis, code generation, testing and debugging.</p>
+            <div class="tags"><span>Python</span><span>Docker</span><span>Agents</span></div>
+            <a class="project-link" href="https://pheonix-19.github.io/Multi-Agent-Coding-Assistant/" target="_blank">View Project</a>
           </div>
         </article>
 
-        <article class="project-card reveal" data-category="embedded">
-          <div class="project-media gif-box">
-            <img src="assets/gifs/rp2040-bit.gif" alt="RP2040 diagnostics demo GIF" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-            <div class="gif-placeholder">Add GIF<br><b>rp2040-bit.gif</b></div>
+        <article class="project-card reveal">
+          <div class="project-media">
+            <img src="assets/images/opsai.png" alt="AI-generated thumbnail for OpsAI ticket automation project" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="project-placeholder"><span>Operational AI</span><b>OpsAI Ticket Automation</b></div>
           </div>
           <div class="project-info">
-            <h3>RP2040 BIT Diagnostics</h3>
-            <p>Board health checks for voltage, temperature, GPIO loopback, ground detect and watchdog supervision.</p>
-            <div class="tags"><span>RP2040</span><span>C++</span><span>Firmware</span></div>
+            <h3>OpsAI (Operational AI)</h3>
+            <p>End-to-end ticket automation system with Python ingestion, Sentence-Transformers embeddings, FAISS retrieval, fine-tuned Mistral-7B, FastAPI RAG endpoints and integrations for Jira, Slack and Freshdesk.</p>
+            <div class="tags"><span>FastAPI</span><span>RAG</span><span>AWS</span></div>
+            <a class="project-link" href="https://github.com/pheonix-19/OpsAI" target="_blank">View GitHub</a>
           </div>
         </article>
 
-        <article class="project-card reveal" data-category="embedded">
-          <div class="project-media gif-box">
-            <img src="assets/gifs/rs485-modbus.gif" alt="RS485 Modbus demo GIF" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-            <div class="gif-placeholder">Add GIF<br><b>rs485-modbus.gif</b></div>
+        <article class="project-card reveal">
+          <div class="project-media">
+            <img src="assets/images/robotic-arm-pick-drop.png" alt="AI-generated thumbnail for robotic arm pick and drop project" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="project-placeholder"><span>Video Demo</span><b>Pick and Drop Arm</b></div>
           </div>
           <div class="project-info">
-            <h3>RS-485 Modbus Communication</h3>
-            <p>Industrial serial communication layer for Modbus RTU testing, diagnostics and reliable device communication.</p>
-            <div class="tags"><span>RS-485</span><span>Modbus</span><span>UART</span></div>
+            <h3>Robotic Arm: Cylindrical Manipulator Pick and Drop Arm</h3>
+            <p>500g payload pick-and-drop robotic arm using GRBL firmware, computer vision and Arduino-Raspberry Pi communication, reaching 95% movement accuracy and reducing errors by 25%.</p>
+            <div class="tags"><span>Arduino</span><span>GRBL</span><span>Computer Vision</span></div>
+            <a class="project-link" href="https://www.youtube.com/watch?v=cG8po8NymOk" target="_blank">Watch Demo</a>
           </div>
         </article>
 
-        <article class="project-card reveal" data-category="ai">
-          <div class="project-media gif-box">
-            <img src="assets/gifs/ai-rag.gif" alt="AI RAG assistant demo GIF" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-            <div class="gif-placeholder">Add GIF<br><b>ai-rag.gif</b></div>
+        <article class="project-card reveal">
+          <div class="project-media">
+            <img src="assets/images/simubotfleet.png" alt="AI-generated thumbnail for SimuBotFleet ROS 2 fleet management project" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="project-placeholder"><span>GitHub Repo</span><b>SimuBotFleet</b></div>
           </div>
           <div class="project-info">
-            <h3>AI Knowledge / RAG Assistant</h3>
-            <p>Document-based AI assistant using retrieval, embeddings, automation and intelligent response generation.</p>
-            <div class="tags"><span>LLM</span><span>RAG</span><span>Python</span></div>
-          </div>
-        </article>
-
-        <article class="project-card reveal" data-category="robotics embedded">
-          <div class="project-media gif-box">
-            <img src="assets/gifs/micromouse.gif" alt="MicroMouse demo GIF" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-            <div class="gif-placeholder">Add GIF<br><b>micromouse.gif</b></div>
-          </div>
-          <div class="project-info">
-            <h3>MicroMouse Robot</h3>
-            <p>Autonomous maze-solving robot concept using embedded control, sensors and navigation logic.</p>
-            <div class="tags"><span>Robotics</span><span>Embedded</span><span>C</span></div>
-          </div>
-        </article>
-
-        <article class="project-card reveal" data-category="ai robotics">
-          <div class="project-media gif-box">
-            <img src="assets/gifs/robotic-arm.gif" alt="AI robotic arm demo GIF" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-            <div class="gif-placeholder">Add GIF<br><b>robotic-arm.gif</b></div>
-          </div>
-          <div class="project-info">
-            <h3>AI Robotic Arm</h3>
-            <p>Robotic arm concept integrating voice interaction, AI interpretation and motion-control logic.</p>
-            <div class="tags"><span>AI</span><span>Robotics</span><span>OpenCV</span></div>
+            <h3>SimuBotFleet - ROS 2 Multi-Robot Fleet Management System</h3>
+            <p>Autonomous multi-robot fleet system in ROS 2, scaling from 2-50 robots with sub-5 ms control, vision-based AI task allocation, FastAPI cloud tooling and Dockerized Gazebo CI/CD.</p>
+            <div class="tags"><span>ROS 2</span><span>FastAPI</span><span>Docker</span></div>
+            <a class="project-link" href="https://github.com/pheonix-19/SimuBotFleet" target="_blank">View GitHub</a>
           </div>
         </article>
       </div>
@@ -304,135 +288,144 @@
 
     <section class="section" id="certifications">
       <div class="section-title reveal">
-        <p>Certifications</p>
-        <h2>Add your certificates here.</h2>
-        <small>Put certificate PDFs/images inside <b>assets/certificates/</b> and update links.</small>
+        <!-- <p>Certifications</p> -->
+        <h2>Certifications and Licenses</h2>
+        <!-- <small>Selected certifications from FastBit Embedded Brain Academy, Dassault Systemes, Udemy, GitHub, DeepLearning.AI and Stanford University.</small> -->
       </div>
 
-      <div class="cert-grid">
-        <article class="cert-card reveal">
-          <div>🤖</div>
-          <h3>ROS2 / Robotics</h3>
-          <p>Robotics middleware, robot control, motion planning or ROS-based certification.</p>
-          <a href="assets/certificates/ros2-certificate.pdf" target="_blank">View Certificate</a>
-        </article>
-
-        <article class="cert-card reveal">
-          <div>🐍</div>
-          <h3>Python Programming</h3>
-          <p>Python development, automation, scripting and application development certification.</p>
-          <a href="assets/certificates/python-certificate.pdf" target="_blank">View Certificate</a>
-        </article>
-
-        <article class="cert-card reveal">
-          <div>🧠</div>
-          <h3>Machine Learning / AI</h3>
-          <p>AI, machine learning, NLP, computer vision, LLM or data science certification.</p>
-          <a href="assets/certificates/ai-certificate.pdf" target="_blank">View Certificate</a>
-        </article>
-
-        <article class="cert-card reveal">
-          <div>🔧</div>
-          <h3>Embedded Systems</h3>
-          <p>Microcontroller, firmware, RTOS, electronics or communication protocol certification.</p>
-          <a href="assets/certificates/embedded-certificate.pdf" target="_blank">View Certificate</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section achievements-section" id="achievements">
-      <div class="section-title reveal">
-        <p>Achievements</p>
-        <h2>Milestones from internships, projects and engineering practice.</h2>
-      </div>
-
-      <div class="achievement-grid">
-        <article class="achievement-card reveal">
-          <div>🏆</div>
-          <h3>Western Digital Internship</h3>
-          <p>Worked on enterprise applications, automation workflows and AI-enabled knowledge systems.</p>
-        </article>
-
-        <article class="achievement-card reveal">
-          <div>🦾</div>
-          <h3>Robotics Major Project</h3>
-          <p>Built ROS2 and MoveIt-based motion-control workflows for a six-axis robotic arm.</p>
-        </article>
-
-        <article class="achievement-card reveal">
-          <div>⚙️</div>
-          <h3>Embedded Firmware Diagnostics</h3>
-          <p>Developed board health checks covering GPIO, ADC, watchdog, voltage and serial diagnostics.</p>
-        </article>
-
-        <article class="achievement-card reveal">
-          <div>🧠</div>
-          <h3>AI Knowledge Assistant</h3>
-          <p>Created document-aware assistant concepts using retrieval, automation and intelligent responses.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section terminal-section" id="terminal">
-      <div class="section-title reveal">
-        <p>Interactive Terminal</p>
-        <h2>Engineering profile in command style.</h2>
-      </div>
-
-      <div class="terminal reveal">
-        <div class="terminal-top">
-          <span></span><span></span><span></span>
-          <p>ayush@portfolio:~</p>
-        </div>
-        <div class="terminal-body">
-          <p><b>$ whoami</b></p>
-          <p>Ayush — Robotics, Embedded and AI Engineer</p>
-          <p><b>$ skills</b></p>
-          <p>ROS2 · Python · C++ · RP2040 · Modbus · LLM · RAG · Docker</p>
-          <p><b>$ currently_building</b></p>
-          <p>Robot motion systems, embedded diagnostics and AI automation tools</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section github-section">
-      <div class="section-title reveal">
-        <p>GitHub Snapshot</p>
-        <h2>Open-source and project activity.</h2>
-      </div>
-
-      <div class="github-grid reveal">
-        <div class="github-card">
-          <h3>pheonix-19</h3>
-          <p>Robotics, AI, embedded systems and automation projects.</p>
-          <a href="https://github.com/pheonix-19" target="_blank">Open GitHub →</a>
-        </div>
-
-        <div class="contribution-card">
-          <div class="contrib-grid">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <ol class="cert-list reveal">
+        <li class="cert-item">
+          <span class="cert-logo" title="FastBit Embedded Brain Academy">
+            <img src="https://www.google.com/s2/favicons?domain=fastbitlab.com&sz=64" alt="FastBit Embedded Brain Academy logo" />
+          </span>
+          <div>
+            <h3>Microcontroller Embedded C Programming</h3>
+            <p>FastBit Embedded Brain Academy · Issued Jun 2026 · Skills: Embedded Systems, Embedded C</p>
           </div>
-        </div>
-      </div>
-    </section>
+          <a href="https://www.udemy.com/certificate/UC-0b2cfc01-01de-40f8-b23f-4f6f5f2ef6a5/" target="_blank">Credential</a>
+        </li>
 
-    <section class="section gallery-section">
-      <div class="section-title reveal">
-        <p>Engineering Gallery</p>
-        <h2>Add project screenshots, lab photos and GIFs.</h2>
-      </div>
+        <li class="cert-item">
+          <span class="cert-logo" title="Dassault Systemes">
+            <img src="https://www.google.com/s2/favicons?domain=solidworks.com&sz=64" alt="Dassault Systemes logo" />
+          </span>
+          <div>
+            <h3>SOLIDWORKS Design Associate (CSWA)</h3>
+            <p>Dassault Systemes · Issued Nov 2025 · Skills: Computer-Aided Design (CAD), SOLIDWORKS</p>
+          </div>
+          <a href="https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-7P584YAXZR" target="_blank">Credential</a>
+        </li>
+<!-- 
+        <li class="cert-item">
+          <span class="cert-logo" title="Dassault Systemes">
+            <img src="https://www.google.com/s2/favicons?domain=solidworks.com&sz=64" alt="Dassault Systemes logo" />
+          </span>
+          <div>
+            <h3>CSWA</h3>
+            <p>Dassault Systemes · Certified SOLIDWORKS Associate.</p>
+          </div>
+          <a href="https://www.linkedin.com/in/ayush1901/details/certifications/" target="_blank">Credential</a>
+        </li> -->
 
-      <div class="gallery-grid reveal">
-        <div>Robot Arm</div>
-        <div>PCB / RP2040</div>
-        <div>ROS Simulation</div>
-        <div>Oscilloscope</div>
-        <div>AI Dashboard</div>
-        <div>Firmware Logs</div>
-      </div>
+        <li class="cert-item">
+          <span class="cert-logo" title="Udemy">
+            <img src="https://www.google.com/s2/favicons?domain=udemy.com&sz=64" alt="Udemy logo" />
+          </span>
+          <div>
+            <h3>Robotics Mastery: From Basics to Advanced Simulations MATLAB</h3>
+            <p>Udemy · Issued Aug 2024 · Skills: MATLAB, Mathworks, Robotics Simulation, Robotics</p>
+          </div>
+          <a href="https://www.udemy.com/certificate/UC-eaaade80-2456-4e38-a9ad-7767d95413bc/" target="_blank">Credential</a>
+        </li>
+
+        <li class="cert-item">
+          <span class="cert-logo" title="GitHub">
+            <img src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="GitHub logo" />
+          </span>
+          <div>
+            <h3>GitHub Foundations</h3>
+            <p>GitHub · Issued Mar 2025 · Expires Mar 2028</p>
+          </div>
+          <a href="https://www.credly.com/badges/14669544-39a0-4c7f-8c92-cd2d156dd075/linked_in_profile" target="_blank">Credential</a>
+        </li>
+
+        <li class="cert-item">
+          <span class="cert-logo" title="IIIT Bhagalpur">
+            <img src="" alt="IIIT Bhagalpur logo" />
+          </span>
+          <div>
+            <h3>Applications of UAVs in Agriculture</h3>
+            <p>Indian Institute of Information Technology Bhagalpur · Issued May 2024</p>
+          </div>
+          <a href="https://drive.google.com/file/d/1lYrOLm7NorWpKILBVQZ4r1n4qeMsMyEY/view?usp=sharing" target="_blank">Credential</a>
+        </li>
+
+        <li class="cert-item">
+          <span class="cert-logo" title="Udemy">
+            <img src="https://www.google.com/s2/favicons?domain=udemy.com&sz=64" alt="Udemy logo" />
+          </span>
+          <div>
+            <h3>ROS2 Robotics Developer</h3>
+            <p>Udemy · ROS 2 robotics development certification</p>
+          </div>
+          <a href="https://www.udemy.com/certificate/UC-2a8b1bda-1da5-40b8-a438-6d29d536a22d/" target="_blank">Credential</a>
+        </li>
+
+        <li class="cert-item">
+          <span class="cert-logo" title="Udemy">
+            <img src="https://www.google.com/s2/favicons?domain=udemy.com&sz=64" alt="Udemy logo" />
+          </span>
+          <div>
+            <h3>ROS2 for Beginners Level 2 - TF | URDF | RViz | Gazebo</h3>
+            <p>Udemy · TF, URDF, RViz and Gazebo robotics workflows</p>
+          </div>
+          <a href="https://www.udemy.com/certificate/UC-7d623840-9b8f-4528-a0df-69bdab9d3d7b/" target="_blank">Credential</a>
+        </li>
+
+        <li class="cert-item">
+          <span class="cert-logo" title="Udemy">
+            <img src="https://www.google.com/s2/favicons?domain=udemy.com&sz=64" alt="Udemy logo" />
+          </span>
+          <div>
+            <h3>Industrial Robotics</h3>
+            <p>Udemy · Skills: Robot Programming</p>
+          </div>
+          <a href="https://www.udemy.com/certificate/UC-83cb8873-edd5-4f13-87a0-8bf3e674985d/" target="_blank">Credential</a>
+        </li>
+
+        <li class="cert-item">
+          <span class="cert-logo" title="DeepLearning.AI">
+            <img src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=64" alt="DeepLearning.AI logo" />
+          </span>
+          <div>
+            <h3>Generative AI for Everyone</h3>
+            <p>DeepLearning.AI · Issued Jul 2024 · Skills: Artificial Intelligence (AI)</p>
+          </div>
+          <a href="https://www.coursera.org/account/accomplishments/verify/HN332QN7VBDC" target="_blank">Credential</a>
+        </li>
+
+        <li class="cert-item">
+          <span class="cert-logo" title="DeepLearning.AI and Stanford University">
+            <img src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=64" alt="DeepLearning.AI logo" />
+          </span>
+          <div>
+            <h3>Machine Learning Specialization</h3>
+            <p>DeepLearning.AI, Stanford University · Issued Jan 2024 · Skills: Python, Artificial Intelligence (AI)</p>
+          </div>
+          <a href="https://www.coursera.org/account/accomplishments/specialization/WB2Z4JYJ49WM" target="_blank">Credential</a>
+        </li>
+
+        <li class="cert-item">
+          <span class="cert-logo" title="Udemy">
+            <img src="https://www.google.com/s2/favicons?domain=udemy.com&sz=64" alt="Udemy logo" />
+          </span>
+          <div>
+            <h3>ROS2 Nav2 [Navigation 2 Stack] - with SLAM and Navigation</h3>
+            <p>Udemy · Issued Dec 2023 · Skills: Python Programming</p>
+          </div>
+          <a href="https://www.udemy.com/certificate/UC-0b10e3a2-5435-46e8-b74a-c52766fff0d1/" target="_blank">Credential</a>
+        </li>
+      </ol>
     </section>
 
     <section class="section contact-section" id="contact">
@@ -445,25 +438,38 @@
             internships and full-time opportunities.
           </p>
           <div class="social-row">
-            <a href="https://github.com/pheonix-19" target="_blank">GitHub</a>
-            <a href="https://www.linkedin.com/in/ayush1901/" target="_blank">LinkedIn</a>
+            <a href="https://github.com/pheonix-19" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <img src="https://cdn.simpleicons.org/github/22d3ee" alt="" />
+            </a>
+            <a href="https://www.linkedin.com/in/ayush1901/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+              <span class="linkedin-icon" aria-hidden="true">in</span>
+            </a>
+            <a href="https://www.instagram.com/the.ayush.0019/profilecard/?igsh=MThjMTZtc3V2amRyYg%3D%3D" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+              <img src="https://cdn.simpleicons.org/instagram/22d3ee" alt="" />
+            </a>
+            <a href="https://www.youtube.com/@pheonix._19?si=yAR14cWU7IeqesTS" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+              <img src="https://cdn.simpleicons.org/youtube/22d3ee" alt="" />
+            </a>
           </div>
         </div>
 
-        <form class="contact-form reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <input type="hidden" name="_subject" value="New message from Ayush portfolio" />
-          <label>Name<input name="name" type="text" placeholder="Your name" required /></label>
-          <label>Email<input name="email" type="email" placeholder="Your email" required /></label>
-          <label>Message<textarea name="message" rows="5" placeholder="Write your message" required></textarea></label>
-          <button type="submit">Send Message 🚀</button>
-          <small>Replace YOUR_FORM_ID with your Formspree endpoint.</small>
-        </form>
+        <div class="contact-form google-form-card reveal">
+          <iframe
+            src="https://forms.gle/NfmSRKkyjAFq2siA7"
+            title="Contact form"
+            loading="lazy"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0">
+            Loading...
+          </iframe>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 Ayush · Robotics • Embedded • AI Engineer</p>
+    <p>© 2026 Ayush </p>
   </footer>
 
   <script src="script.js"></script>
