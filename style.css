@@ -3010,3 +3010,58 @@ body:not(.light) .page-loader{
     animation:none!important;
   }
 }
+
+/* Keep the startup loader alive on mobile after the performance overrides. */
+@media(max-width:720px){
+  .page-loader{
+    transition:opacity .4s ease,visibility .4s ease,transform .4s ease!important;
+  }
+  .loader-core:before{
+    animation:mobileLoaderDot 1.9s linear infinite!important;
+  }
+  .loader-core:after{
+    animation:mobileLoaderInnerDot 2.7s linear infinite reverse!important;
+  }
+  .loader-ring-1{
+    animation:loaderSpin 2.8s linear infinite!important;
+  }
+  .loader-ring-2{
+    animation:loaderSpin 2.2s linear infinite reverse!important;
+  }
+  .loader-ring-3{
+    animation:loaderPulse 1.6s ease-in-out infinite!important;
+  }
+  .loader-ring-4{
+    animation:loaderSpin 4.2s linear infinite reverse!important;
+  }
+  .loader-ring-5{
+    animation:loaderSpin 1.8s linear infinite!important;
+  }
+  .loader-scan{
+    animation:mobileLoaderScan 1.55s ease-in-out infinite!important;
+  }
+  .loader-text i:before{
+    animation:loaderBar 1.25s ease-in-out infinite!important;
+  }
+}
+
+@keyframes mobileLoaderDot{
+  to{transform:rotate(382deg) translateX(var(--loader-dot-distance))}
+}
+@keyframes mobileLoaderInnerDot{
+  to{transform:rotate(510deg) translateX(var(--loader-dot-distance-inner))}
+}
+@keyframes mobileLoaderScan{
+  0%,100%{transform:translateY(-36px);opacity:.2}
+  50%{transform:translateY(36px);opacity:1}
+}
+
+@media(max-width:720px) and (prefers-reduced-motion:reduce){
+  .loader-core:before,
+  .loader-core:after,
+  .loader-ring,
+  .loader-scan,
+  .loader-text i:before{
+    animation:none!important;
+  }
+}
