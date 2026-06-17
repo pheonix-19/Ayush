@@ -8,6 +8,12 @@ const cursorGlow = document.getElementById("cursorGlow"); // Element that follow
 const scrollProgress = document.getElementById("scrollProgress");
 const pageLoader = document.getElementById("pageLoader");
 const loaderStart = Date.now();
+const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const coarsePointerQuery = window.matchMedia("(hover: none), (pointer: coarse)");
+const smallScreenQuery = window.matchMedia("(max-width: 720px)");
+const prefersReducedMotion = reduceMotionQuery.matches;
+const isTouchLike = coarsePointerQuery.matches;
+const isMobileViewport = smallScreenQuery.matches;
 
 function hidePageLoader() {
   if (!pageLoader) return;
@@ -46,10 +52,12 @@ themeToggle.addEventListener("click", () => {
 // positioning it at the mouse coordinates on each `mousemove` event.
 // Note: for best results this element should be absolutely positioned
 // in your CSS and pointer-events should be none so it doesn't block clicks.
-window.addEventListener("mousemove", e => {
-  cursorGlow.style.left = e.clientX + "px";
-  cursorGlow.style.top = e.clientY + "px";
-});
+if (cursorGlow && !isTouchLike && !prefersReducedMotion) {
+  window.addEventListener("mousemove", e => {
+    cursorGlow.style.left = e.clientX + "px";
+    cursorGlow.style.top = e.clientY + "px";
+  }, { passive: true });
+}
 
 function updateScrollProgress() {
   if (!scrollProgress) return;
@@ -57,8 +65,6 @@ function updateScrollProgress() {
   const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
   scrollProgress.style.width = `${progress}%`;
 }
-window.addEventListener("scroll", updateScrollProgress);
-window.addEventListener("load", updateScrollProgress);
 
 const navLinks = document.querySelectorAll(".nav-menu a[href^='#']");
 const sections = Array.from(navLinks)
@@ -73,46 +79,61 @@ function updateActiveNav() {
     link.classList.toggle("active", link.getAttribute("href") === `#${current.id}`);
   });
 }
-window.addEventListener("scroll", updateActiveNav);
-window.addEventListener("load", updateActiveNav);
+let scrollFrame = null;
+function handleScroll() {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    updateScrollProgress();
+    updateActiveNav();
+    revealOnScroll();
+    runCounters();
+    scrollFrame = null;
+  });
+}
+window.addEventListener("scroll", handleScroll, { passive: true });
+window.addEventListener("load", handleScroll);
 
 const tiltCards = document.querySelectorAll(".glass-card,.project-card,.education-card,.cert-item,.freelance-card,.contact-copy,.contact-form");
-tiltCards.forEach(card => {
-  card.classList.add("tilt-card");
-  if (card.classList.contains("project-card")) card.classList.add("project-tilt-card");
-  card.addEventListener("mousemove", event => {
-    const rect = card.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    const strength = card.classList.contains("project-card") ? 14 : 7;
-    card.style.setProperty("--tilt-y", `${(x - 0.5) * strength}deg`);
-    card.style.setProperty("--tilt-x", `${(0.5 - y) * strength}deg`);
-    card.style.setProperty("--glow-x", `${x * 100}%`);
-    card.style.setProperty("--glow-y", `${y * 100}%`);
+if (!isTouchLike && !prefersReducedMotion) {
+  tiltCards.forEach(card => {
+    card.classList.add("tilt-card");
+    if (card.classList.contains("project-card")) card.classList.add("project-tilt-card");
+    card.addEventListener("mousemove", event => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      const strength = card.classList.contains("project-card") ? 14 : 7;
+      card.style.setProperty("--tilt-y", `${(x - 0.5) * strength}deg`);
+      card.style.setProperty("--tilt-x", `${(0.5 - y) * strength}deg`);
+      card.style.setProperty("--glow-x", `${x * 100}%`);
+      card.style.setProperty("--glow-y", `${y * 100}%`);
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+      card.style.setProperty("--glow-x", "50%");
+      card.style.setProperty("--glow-y", "50%");
+    });
   });
-  card.addEventListener("mouseleave", () => {
-    card.style.setProperty("--tilt-x", "0deg");
-    card.style.setProperty("--tilt-y", "0deg");
-    card.style.setProperty("--glow-x", "50%");
-    card.style.setProperty("--glow-y", "50%");
-  });
-});
+}
 
 const magneticItems = document.querySelectorAll(".btn,.social-row a,.project-link,.cert-item a");
-magneticItems.forEach(item => {
-  item.classList.add("magnetic-item");
-  item.addEventListener("mousemove", event => {
-    const rect = item.getBoundingClientRect();
-    const x = event.clientX - rect.left - rect.width / 2;
-    const y = event.clientY - rect.top - rect.height / 2;
-    item.style.setProperty("--magnet-x", `${x * 0.22}px`);
-    item.style.setProperty("--magnet-y", `${y * 0.32}px`);
+if (!isTouchLike && !prefersReducedMotion) {
+  magneticItems.forEach(item => {
+    item.classList.add("magnetic-item");
+    item.addEventListener("mousemove", event => {
+      const rect = item.getBoundingClientRect();
+      const x = event.clientX - rect.left - rect.width / 2;
+      const y = event.clientY - rect.top - rect.height / 2;
+      item.style.setProperty("--magnet-x", `${x * 0.22}px`);
+      item.style.setProperty("--magnet-y", `${y * 0.32}px`);
+    });
+    item.addEventListener("mouseleave", () => {
+      item.style.setProperty("--magnet-x", "0px");
+      item.style.setProperty("--magnet-y", "0px");
+    });
   });
-  item.addEventListener("mouseleave", () => {
-    item.style.setProperty("--magnet-x", "0px");
-    item.style.setProperty("--magnet-y", "0px");
-  });
-});
+}
 
 // Simple typing effect that types and deletes a list of words inside the
 // element with id `typingText`. Edit the `words` array to change phrases.
@@ -180,7 +201,6 @@ function revealOnScroll() {
   });
 }
 window.addEventListener("load", revealOnScroll);
-window.addEventListener("scroll", revealOnScroll);
 
 // Animated numeric counters. Add `data-count="123"` to elements to
 // have them count up when the `.dashboard` container scrolls into view.
@@ -206,24 +226,28 @@ function runCounters() {
     }, 25);
   });
 }
-window.addEventListener("scroll", runCounters);
 window.addEventListener("load", runCounters);
 
 // Particle background on a canvas. The canvas should exist in HTML with
 // the id `particleCanvas`. This creates floating particles and draws
 // connecting lines when particles are near each other.
 const canvas = document.getElementById("particleCanvas");
-const ctx = canvas.getContext("2d");
+const ctx = canvas ? canvas.getContext("2d") : null;
 let particles = [];
 let lastParticleFrame = 0;
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function resizeCanvas() {
+  if (!canvas) return;
+  if (prefersReducedMotion || smallScreenQuery.matches) {
+    particles = [];
+    canvas.width = 1;
+    canvas.height = 1;
+    return;
+  }
   // Match canvas size to the window size so particles fill the screen.
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  // Fewer particles on narrow screens for performance.
-  const count = prefersReducedMotion ? 0 : window.innerWidth < 700 ? 18 : 46;
+  const count = 42;
   particles = Array.from({ length: count }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
@@ -234,8 +258,8 @@ function resizeCanvas() {
 }
 
 function animateParticles(timestamp = 0) {
-  if (prefersReducedMotion || !particles.length) return;
-  const frameGap = window.innerWidth < 700 ? 66 : 33;
+  if (!ctx || prefersReducedMotion || smallScreenQuery.matches || !particles.length) return;
+  const frameGap = 33;
   if (timestamp - lastParticleFrame < frameGap) {
     requestAnimationFrame(animateParticles);
     return;
@@ -281,9 +305,11 @@ function animateParticles(timestamp = 0) {
 }
 
 // Keep canvas sized to the window
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
-animateParticles();
+if (canvas && !prefersReducedMotion && !isMobileViewport) {
+  window.addEventListener("resize", resizeCanvas, { passive: true });
+  resizeCanvas();
+  animateParticles();
+}
 
 // Fun Easter egg: detect the Konami code sequence and trigger an alert.
 // The sequence tracked is: up, up, down, down, left, right, left, right, b, a

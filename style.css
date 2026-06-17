@@ -2700,3 +2700,313 @@ body:not(.light) .page-loader{
     inset:42px!important;
   }
 }
+
+/* Mobile performance pass: keep the visual identity, remove costly motion. */
+@media(max-width:720px){
+  html{
+    scroll-behavior:auto;
+  }
+  body,
+  body:before,
+  .hero:after,
+  .section:before,
+  .section:after,
+  .dashboard-grid:before,
+  .dashboard-grid:after,
+  .hero-stats span:after,
+  .glass-card:after,
+  .project-card:after,
+  .education-card:after,
+  .freelance-card:before,
+  .contact-copy:before,
+  .contact-form:before,
+  .project-media:before,
+  .profile-card,
+  .ring,
+  .scan,
+  .float-tag,
+  .skills-section:before,
+  .skill-system:before,
+  .skill-system .skill-sun,
+  .skill-system .skill-sun h3:after,
+  .loader-core:before,
+  .loader-core:after,
+  .loader-ring,
+  .loader-scan,
+  .loader-text i:before{
+    animation:none!important;
+  }
+  #particleCanvas,
+  .cursor-glow,
+  .dashboard-grid i,
+  .orbit-particles,
+  .floating-skills{
+    display:none!important;
+  }
+  .circuit-bg{
+    opacity:.32!important;
+  }
+  .circuit-bg:before{
+    background:
+      linear-gradient(rgba(34,211,238,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(34,211,238,.08) 1px,transparent 1px)!important;
+    background-size:48px 48px!important;
+  }
+  .circuit-bg span{
+    display:block!important;
+    width:118px!important;
+    opacity:.54!important;
+    animation-duration:18s!important;
+    box-shadow:0 0 10px rgba(34,211,238,.3)!important;
+  }
+  .circuit-bg span:nth-child(n+4){
+    display:none!important;
+  }
+  .dashboard-grid{
+    opacity:.12!important;
+    background-size:48px 48px,48px 48px,100% 100%,100% 100%!important;
+  }
+  .navbar,
+  .nav-menu,
+  .glass-card,
+  .project-card,
+  .timeline,
+  .education-card,
+  .cert-list,
+  .freelance-card,
+  .contact-copy,
+  .contact-form,
+  .floating-skills span{
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  .glass-card,
+  .project-card,
+  .timeline,
+  .education-card,
+  .cert-list,
+  .freelance-card,
+  .contact-copy,
+  .contact-form{
+    box-shadow:0 14px 36px rgba(2,6,23,.18),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  }
+  .profile-stage{
+    width:min(292px,84vw)!important;
+    height:min(292px,84vw)!important;
+  }
+  .profile-card{
+    width:min(210px,60vw)!important;
+    box-shadow:
+      0 0 0 8px rgba(34,211,238,.06),
+      0 16px 46px rgba(34,211,238,.28)!important;
+  }
+  .ring-1{
+    opacity:.55;
+  }
+  .ring-2,
+  .ring-3{
+    opacity:.35;
+  }
+  .float-tag{
+    display:block!important;
+    box-shadow:0 10px 24px rgba(2,6,23,.2)!important;
+    transform:none!important;
+  }
+  .skills-section .skill-system{
+    min-height:auto!important;
+    display:flex!important;
+    flex-direction:column;
+    gap:14px;
+    padding:0!important;
+    perspective:none!important;
+  }
+  .skills-section .skill-system:after,
+  .skills-section .orbit-floor{
+    display:none!important;
+  }
+  .skills-section .skill-sun{
+    position:relative!important;
+    left:auto!important;
+    top:auto!important;
+    width:100%!important;
+    max-width:320px;
+    min-height:96px!important;
+    aspect-ratio:auto!important;
+    border-radius:20px!important;
+    transform:none!important;
+    margin:0 auto!important;
+  }
+  .skills-section .planet-orbit{
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    min-height:0!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    pointer-events:auto;
+  }
+  .skills-section .planet-orbit .orbit-skill{
+    position:relative!important;
+    left:auto!important;
+    top:auto!important;
+    width:100%!important;
+    height:62px!important;
+    min-height:0!important;
+    border-radius:16px!important;
+    transform:none!important;
+    opacity:1!important;
+    filter:none!important;
+  }
+  .reveal,
+  .reveal-child{
+    filter:none!important;
+    transition:opacity .32s ease,transform .32s ease!important;
+    will-change:auto!important;
+  }
+  .reveal{
+    transform:translateY(14px);
+  }
+  .reveal-child{
+    transform:translateY(12px);
+  }
+  .reveal.active,
+  .reveal-child.active{
+    transform:none!important;
+  }
+  .page-loader{
+    transition:opacity .22s ease,visibility .22s ease!important;
+  }
+}
+
+@media(max-width:380px){
+  .skills-section .planet-orbit{
+    grid-template-columns:1fr;
+  }
+  .skills-section .planet-orbit .orbit-skill{
+    height:56px!important;
+  }
+}
+
+/* Mobile lite motion: transform-only animation for smoother phones. */
+@media(max-width:720px){
+  .profile-card{
+    animation:mobileProfileFloat 6s ease-in-out infinite!important;
+    will-change:transform;
+  }
+  .scan{
+    animation:mobileScan 5.5s ease-in-out infinite!important;
+    opacity:.32;
+    will-change:transform,opacity;
+  }
+  .ring-1{
+    animation:mobileRingSpin 28s linear infinite!important;
+  }
+  .ring-2{
+    animation:mobileRingSpin 34s linear infinite reverse!important;
+  }
+  .ring-3{
+    animation:mobileRingPulse 5.8s ease-in-out infinite!important;
+  }
+  .float-tag{
+    animation:mobileTagFloat 5.8s ease-in-out infinite!important;
+    will-change:transform;
+  }
+  .t2{
+    animation-delay:-1.4s!important;
+  }
+  .t3{
+    animation-delay:-2.6s!important;
+  }
+  .circuit-bg{
+    opacity:.48!important;
+  }
+  .circuit-bg span{
+    display:block!important;
+    width:150px!important;
+    height:2px!important;
+    opacity:.72!important;
+    animation:
+      circuitTrace 12s linear infinite,
+      mobileCircuitGlow 3.4s ease-in-out infinite!important;
+    will-change:transform,opacity;
+  }
+  .circuit-bg span:nth-child(1){
+    top:16%!important;
+    animation-delay:-1s,0s!important;
+  }
+  .circuit-bg span:nth-child(2){
+    top:38%!important;
+    animation-name:circuitTraceReverse,mobileCircuitGlow!important;
+    animation-delay:-4s,-1.2s!important;
+  }
+  .circuit-bg span:nth-child(3){
+    top:68%!important;
+    animation-delay:-7s,-2s!important;
+  }
+  .circuit-bg span:nth-child(4){
+    display:block!important;
+    right:-170px!important;
+    top:84%!important;
+    animation-name:circuitTraceReverse,mobileCircuitGlow!important;
+    animation-duration:14s,3.8s!important;
+    animation-delay:-9s,-.6s!important;
+  }
+  .circuit-bg span:nth-child(n+5){
+    display:none!important;
+  }
+  .social-row a{
+    animation:mobileIconPulse 4.8s ease-in-out infinite!important;
+  }
+  .social-row a:nth-child(2){
+    animation-delay:-.8s!important;
+  }
+  .social-row a:nth-child(3){
+    animation-delay:-1.6s!important;
+  }
+  .social-row a:nth-child(4){
+    animation-delay:-2.4s!important;
+  }
+  .social-row a:nth-child(5){
+    animation-delay:-3.2s!important;
+  }
+}
+
+@keyframes mobileProfileFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-8px,0)}
+}
+@keyframes mobileScan{
+  0%,100%{transform:translateY(-95%);opacity:.12}
+  50%{transform:translateY(180%);opacity:.34}
+}
+@keyframes mobileRingSpin{
+  to{transform:rotate(360deg)}
+}
+@keyframes mobileRingPulse{
+  0%,100%{transform:scale(.98);opacity:.28}
+  50%{transform:scale(1.04);opacity:.52}
+}
+@keyframes mobileTagFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-5px,0)}
+}
+@keyframes mobileCircuitGlow{
+  0%,100%{opacity:.46}
+  50%{opacity:.82}
+}
+@keyframes mobileIconPulse{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-3px,0)}
+}
+
+@media(max-width:720px) and (prefers-reduced-motion:reduce){
+  .profile-card,
+  .scan,
+  .ring,
+  .float-tag,
+  .circuit-bg span,
+  .social-row a{
+    animation:none!important;
+  }
+}
