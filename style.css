@@ -956,6 +956,9 @@ body.light .float-tag{
 }
 .contact-layout{
   align-items:stretch;
+  grid-template-columns:1fr;
+  max-width:760px;
+  margin:0 auto;
 }
 .contact-form input,.contact-form textarea{
   border-radius:14px;
@@ -2338,29 +2341,6 @@ input,textarea,button{
   }
   .glass-card:hover,.project-card:hover,.education-card:hover,.cert-item:hover,.freelance-card:hover,.social-row a:hover{
     transform:none!important;
-  }
-}
-
-/* Google Form embed */
-.google-form-card{
-  padding:10px!important;
-  overflow:hidden;
-}
-.google-form-card iframe{
-  display:block;
-  width:100%;
-  min-height:650px;
-  border:0;
-  border-radius:20px;
-  background:rgba(255,255,255,.96);
-}
-@media(max-width:640px){
-  .google-form-card{
-    padding:8px!important;
-  }
-  .google-form-card iframe{
-    min-height:720px;
-    border-radius:14px;
   }
 }
 
